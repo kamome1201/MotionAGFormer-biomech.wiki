@@ -5,6 +5,22 @@ cd ~/github_work/paperc4_work/MotionAGFormer-biomech-routing
 conda activate motionagformer-nightly
 ```
 
+biomechanical stream のときは `--use_motion_fusion` をつける
+```bash
+cd ~/github_work/paperc4_work/MotionAGFormer-biomech-conf-gamma-bias
+
+PYTHONPATH=. python train.py \
+  --config configs/h36m/MotionAGFormer-small.yaml \
+  --new-checkpoint checkpoint/h36m81_small_biomech3stream_conf_gamma_bias_60ep \
+  --use_motion_fusion \
+  2>&1 | tee logs_h36m81_small_biomech3stream_conf_gamma_bias_60ep.txt
+```
+
+それ以外は例えばScreening attention版などでは、 `--use_motion_fusion` をつけない
+```bash
+
+```
+
 # 1. Clean Evaluation
 ```bash
 PYTHONPATH=. python train.py \
@@ -16,7 +32,7 @@ PYTHONPATH=. python train.py \
   2>&1 | tee logs_eval_biomech3stream_clean.txt
 ```
 
-if you want to evaluate **original MotionAGFormer**, don't use "--use_motion_fusion".
+**original MotionAGFormer**などのbiostreamを使用しない改善版については、 "--use_motion_fusion" をつけない。
 ```
 PYTHONPATH=. python train.py \
   --config configs/h36m/MotionAGFormer-small.yaml \
