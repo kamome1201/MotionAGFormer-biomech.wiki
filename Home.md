@@ -35,7 +35,7 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   --mask-mode window \
   --mask-ratio 0.1 \
   --window-len 15 \
-  --seed 10 \
+  --seed 0 \
   --use_motion_fusion \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r01_w15.txt
 
@@ -46,6 +46,7 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   --mask-mode window \
   --mask-ratio 0.2 \
   --window-len 30 \
+  --seed 0 \
   --use_motion_fusion \
   2>&1 | tee logs_occ_biomech3stream_r02_w30.txt
 
@@ -56,7 +57,7 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   --mask-mode window \
   --mask-ratio 0.3 \
   --window-len 60 \
-  --seed 10 \
+  --seed 0 \
   --use_motion_fusion \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r03_w60.txt
 ```
