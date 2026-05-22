@@ -16,6 +16,16 @@ PYTHONPATH=. python train.py \
   2>&1 | tee logs_eval_biomech3stream_clean.txt
 ```
 
+if you want to evaluate **original MotionAGFormer**, don't use "--use_motion_fusion".
+```
+PYTHONPATH=. python train.py \
+  --config configs/h36m/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/h36m81_small_official_60ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --eval-only \
+  2>&1 | tee logs_eval_small_official_60ep_clean.txt
+```
+
 # 2. Window Occlusion Benchmark
 ```bash
 PYTHONPATH=. python scripts/eval_occlusion.py \
