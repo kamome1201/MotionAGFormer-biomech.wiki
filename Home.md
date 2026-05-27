@@ -104,7 +104,16 @@ PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
 
 # 4. Analyzing γ for Biomech stream
 ```bash
-PYTHONPATH=. python scripts/visualize_fusion_weights.py
+cd ~/github_work/paperc4_work/MotionAGFormer-biomech-conf-gamma-bias-cs10
+
+PYTHONPATH=. python scripts/visualize_fusion_weights_occlusion.py \
+  --config configs/h36m/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/h36m81_small_conf_gamma_bias_cs10_maskaware_p03_lam2_60ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --use_motion_fusion \
+  --mask-ratio 0.2 \
+  --window-len 30 \
+  --outdir plots_fusion_gamma_cs10_maskaware_p03_lam2_r02_w30
 ```
 
 # 5. Robustness Analyzing
