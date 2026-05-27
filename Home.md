@@ -92,7 +92,7 @@ PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
   2>&1 | tee logs_noise_confdrop_biomech3stream.txt
 ```
 
-## No Confidence Dropping
+## Non Confidence Dropping
 ```bash
 PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
   --config configs/h36m/MotionAGFormer-small.yaml \
@@ -100,4 +100,14 @@ PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
   --output results/noise_routing_rs02_rawfeat.json \
   --use_motion_fusion \
   --sigmas 0.00 0.01 0.03 0.05
+```
+
+# 4. Analyzing γ for Biomech stream
+```bash
+PYTHONPATH=. python scripts/visualize_fusion_weights.py
+```
+
+# 5. Robustness Analyzing
+```bash
+PYTHONPATH=. python scripts/plot_quantitative_robustness.py
 ```
