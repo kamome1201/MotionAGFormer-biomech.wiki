@@ -81,7 +81,7 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
 # 3. 2D Noise Benchmark
 ## Noise-conference-drop 
 ```bash
-PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
+PYTHONPATH=. python scripts/eval_occlusion_benchmark_mm.py \
   --config configs/h36m/MotionAGFormer-small.yaml \
   --checkpoint checkpoint/h36m81_small_biomech3stream_60ep/best_epoch.pth.tr \
   --output results/noise_confdrop_biomech3stream.json \
@@ -94,7 +94,7 @@ PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
 
 ## Non Confidence Dropping
 ```bash
-PYTHONPATH=. python scripts/eval_occlusion_benchmark.py \
+PYTHONPATH=. python scripts/eval_occlusion_benchmark_mm.py \
   --config configs/h36m/MotionAGFormer-small.yaml \
   --checkpoint checkpoint/h36m81_small_biomech3stream_routing_rs02_rawfeat_60ep/best_epoch.pth.tr \
   --output results/noise_routing_rs02_rawfeat.json \
