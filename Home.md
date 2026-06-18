@@ -282,7 +282,7 @@ do
         run_eval \
             "biomech" \
             "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech" \
-            "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech/checkpoint/h36m81_small_biomech_3stream_60ep" \
+            "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech/checkpoint/h36m81_small_biomech3stream_60ep" \
             "yes" \
             "${R}" \
             "${W}"
@@ -290,7 +290,7 @@ do
         run_eval \
             "biomech-routing" \
             "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech-routing" \
-            "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech-routing/checkpoint/h36m81_small_biomech_routing_60ep" \
+            "/home/dlc/github_work/paperc4_work/MotionAGFormer-biomech-routing/checkpoint/h36m81_small_biomech3stream_routing_60ep" \
             "yes" \
             "${R}" \
             "${W}"
