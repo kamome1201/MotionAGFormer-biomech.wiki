@@ -87,7 +87,7 @@ python train_3dhp.py \
 ```
 
 # 2. Window Occlusion Benchmark
-
+## 2-1. Human3.6m Window Occlusion Benchmark
 ```bash
 PYTHONPATH=. python scripts/eval_occlusion.py \
   --config configs/h36m/MotionAGFormer-small.yaml \
@@ -121,6 +121,21 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   --seed 0 \
   --use_motion_fusion \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r03_w60.txt
+```
+## 2-1. Human3.6m Window Occlusion Benchmark
+```bash
+cd ~/github_work/paperc4_work/MotionAGFormer-biomech
+
+PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_small_biomech3stream_90ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  --use_motion_fusion \
+  2>&1 | tee logs_occ_mpi_small_biomech3stream_90ep_r01_w15.txt
 ```
 
 # 3. 2D Noise Benchmark
