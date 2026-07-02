@@ -73,17 +73,31 @@ PYTHONPATH=. python train.py \
 ## 1-2. MPI_INF_3DHP Evaluation
 
 ```bash
-python train_3dhp.py \
-  --config configs/mpi/MotionAGFormer-small.yaml \
-  --checkpoint checkpoint/mpi_small_baseline_60ep \
-  --checkpoint-file best_epoch.pth.tr \
-  --eval-only
+#   --use_motion_fusionは使わず、yamlファイルの中で、use_motion_fusion: Trueにして使う
 
-python train_3dhp.py \
-  --config configs/mpi/MotionAGFormer-small-routing.yaml \
-  --checkpoint checkpoint/mpi_small_routing_60ep \
+PYTHONPATH=. python train_3dhp.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_small_official_90ep \
   --checkpoint-file best_epoch.pth.tr \
-  --eval-only
+  --eval-only \
+  2>&1 | tee logs_eval_mpi_small_official_90ep_clean.txt
+
+PYTHONPATH=. python train_3dhp.py \
+   --config configs/mpi/MotionAGFormer-small.yaml \
+   --checkpoint checkpoint/mpi_small_biomech3stream_90ep \
+   --checkpoint-file best_epoch.pth.tr \
+   --eval-only \
+   --use_motion_fusion \
+   2>&1 | tee logs_eval_mpi_small_biomech3stream_90ep_clean.txt
+
+PYTHONPATH=. python train_3dhp.py \
+   --config configs/mpi/MotionAGFormer-small.yaml \
+   --checkpoint checkpoint/mpi_small_routing_90ep \
+   --checkpoint-file best_epoch.pth.tr \
+   --eval-only \
+   --use_motion_fusion \
+   2>&1 | tee logs_eval_mpi_small_routing_90ep_clean.txt
+
 ```
 
 # 2. Window Occlusion Benchmark
@@ -122,7 +136,7 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   --use_motion_fusion \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r03_w60.txt
 ```
-## 2-1. Human3.6m Window Occlusion Benchmark
+## 2-2. MPI_INF_3DHP window Occlusion Benchmark
 ```bash
 cd ~/github_work/paperc4_work/MotionAGFormer-biomech
 
@@ -136,6 +150,27 @@ PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
   --seed 0 \
   --use_motion_fusion \
   2>&1 | tee logs_occ_mpi_small_biomech3stream_90ep_r01_w15.txt
+
+PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_small_routing_90ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  --use_motion_fusion \
+  2>&1 | tee logs_occ_mpi_small_routing_90ep_r01_w15.txt
+
+PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint//mpi_small_baseline_90ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  2>&1 | tee logs_occ_/mpi_small_baseline_90ep_r01_w15.txt
 ```
 
 # 3. 2D Noise Benchmark
