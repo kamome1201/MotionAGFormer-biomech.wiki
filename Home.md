@@ -137,6 +137,22 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r03_w60.txt
 ```
 ## 2-2. MPI_INF_3DHP window Occlusion Benchmark
+
+```bash
+PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_dynamic_routing_linear0to0p5_w30_seed1 \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  --use_motion_fusion \
+  2>&1 | tee logs_occ_mpi_dynamic_routing_linear0to0p5_w30_seed1_r01_w15_fixed.txt
+```
+
+### seeds調整前
+
 ```bash
 cd ~/github_work/paperc4_work/MotionAGFormer-biomech
 
