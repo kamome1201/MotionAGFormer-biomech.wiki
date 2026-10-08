@@ -137,6 +137,41 @@ PYTHONPATH=. python scripts/eval_occlusion.py \
   2>&1 | tee logs_occ_routing_rs02_rawfeat_r03_w60.txt
 ```
 ## 2-2. MPI_INF_3DHP window Occlusion Benchmark
+### flip調整済みかつ専用RNGは使用なし（H3.6Mデータ解析設定と同じ設定）
+```bash
+cd ~/github_work/paperc4_work/original/MotionAGFormer
+
+PYTHONPATH=. python scripts/eval_occlusion_mpi_h36mstyle.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_small_baseline_90ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  2>&1 | tee logs_occ_mpi_official_small_90ep_r01_w15_h36mstyle.txt
+```
+
+```bash
+cd ~/github_work/paperc4_work/MotionAGFormer-biomech-routing
+
+PYTHONPATH=. python scripts/eval_occlusion_mpi_h36mstyle.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_small_routing_90ep \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.1 \
+  --window-len 15 \
+  --seed 0 \
+  --use_motion_fusion \
+  2>&1 | tee logs_occ_mpi_small_routing_90ep_r01_w15_h36mstyle.txt
+```
+
+<details>
+
+<summary>その他過去の設定</summary>
+
+### flip調整前
 
 ```bash
 PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
@@ -188,6 +223,8 @@ PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
   --seed 0 \
   2>&1 | tee logs_occ_/mpi_small_baseline_90ep_r01_w15.txt
 ```
+
+</details>
 
 # 3. 2D Noise Benchmark
 ## Noise-conference-drop 
