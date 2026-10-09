@@ -226,6 +226,22 @@ PYTHONPATH=. python scripts/eval_occlusion_mpi.py \
 
 </details>
 
+## 2-3. Dynamic-routingを使用して評価する場合
+routing_strengthがepochによって異なるため、調整した別の評価コードを使う  
+（checkpointに保存されたrouting strengthを、各routing blockへ戻す処理を施したもの)
+```bash
+PYTHONPATH=. python scripts/eval_occlusion_mpi_h36mstyle_dynamic.py \
+  --config configs/mpi/MotionAGFormer-small.yaml \
+  --checkpoint checkpoint/mpi_dynamic_routing_linear0to0p5_w30_seed1 \
+  --checkpoint-file best_epoch.pth.tr \
+  --mask-mode window \
+  --mask-ratio 0.2 \
+  --window-len 30 \
+  --seed 0 \
+  --use_motion_fusion \
+  2>&1 | tee logs_occ_mpi_dynamic_routing_r02_w30_h36mstyle.txt
+```
+
 # 3. 2D Noise Benchmark
 ## Noise-conference-drop 
 ```bash
